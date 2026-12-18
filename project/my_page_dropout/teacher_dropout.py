@@ -9,6 +9,7 @@ The page contains no model. It collects a few answers, sends them to the dropout
     python -m uvicorn app5_logged:app --port 8001
 """
 import json
+import os
 from pathlib import Path
 
 import requests
@@ -21,7 +22,9 @@ st.set_page_config(page_title="Dropout risk", page_icon="🎓")
 st.title("Who may leave the course?")
 st.write("Fill in what you know about a student at the end of the first semester. "
          "The estimate uses the results of earlier students. **Use an imagined student, never a real one.**")
-api = st.sidebar.text_input("Address of the dropout service", "http://127.0.0.1:8001")
+# fixed by the person who runs the page, not typed on the page (a typed address would let any visitor make this
+# computer send requests wherever they like). To use a service on another computer:  DROPOUT_API=http://ADDRESS:8001 streamlit run ...
+api = os.environ.get("DROPOUT_API", "http://127.0.0.1:8001").rstrip("/")
 
 with st.form("student"):
     left, right = st.columns(2)
