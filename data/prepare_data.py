@@ -14,6 +14,7 @@ maize     PlantVillage raw/color/Corn_(maize)___*   (256x256 JPEG)
         → data/maize_leaves/<class>/*.jpg  (200 per class, 128x128)
         + data/maize_leaves.csv            (file, label, photo_id)
 """
+import utils.session
 import csv, os, re, sys, collections
 import numpy as np
 
