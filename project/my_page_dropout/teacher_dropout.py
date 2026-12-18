@@ -1,6 +1,6 @@
 """A page that a course director could use, for the dropout model (Track B1).
 
-    streamlit run teacher_dropout.py          then open  http://localhost:8501
+    streamlit run teacher_dropout.py --server.port 8502     then open  http://localhost:8502
 
 The page contains no model. It collects a few answers, sends them to the dropout service
 (my_service_dropout, port 8001), and explains the answer in words. Start the service first:

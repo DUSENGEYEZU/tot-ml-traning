@@ -32,7 +32,7 @@ CLASSES = ['early_blight', 'healthy', 'late_blight', 'leaf_mold']      # in the 
 SIZE = 64                                   # the network was trained on images of 64 x 64 pixels
 THRESHOLD = 0.7                             # below this confidence the page gives no answer (Lab 6b, Step 6.3)
 MAX_BYTES = 12 * 1024 * 1024                # a larger upload is refused
-MODEL_FILE = Path(os.environ.get("LEAF_MODEL", Path(__file__).resolve().parent.parent / "results" / "lab6b_cnn.keras"))
+MODEL_FILE = Path(os.environ.get("LEAF_MODEL", Path(__file__).resolve().parent.parent / "my_results" / "lab5_my_cnn.keras"))
 EXPECTED = {"lab5_my_cnn.keras": [0.0902, 0.772, 0.1346, 0.0032]}    # output for the fixed input, on the training computer
 
 
@@ -64,7 +64,7 @@ def load_network(path):
 
 
 if not MODEL_FILE.exists():
-    raise SystemExit(f"The network file is missing: {MODEL_FILE}\nIt is made by Lab 6b; the ready-made one is results/lab6b_cnn.keras.")
+    raise SystemExit(f"The network file is missing: {MODEL_FILE}\nIt is made by the tomato part (B2) of Day5_project_trackB.ipynb: run that notebook first.")
 
 model, how_loaded = load_network(MODEL_FILE)
 model_lock = threading.Lock()               # one photograph at a time goes through the network
