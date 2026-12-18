@@ -17,13 +17,26 @@ STUDY = {1: "less than 2 hours", 2: "2 to 5 hours", 3: "5 to 10 hours", 4: "more
 
 st.set_page_config(page_title="Student risk", page_icon="🎓")
 st.title("Who may need support this year?")
-st.write("Fill in what you know about the student. The estimate uses the results of earlier students of the two schools.")
+st.write("Fill in what you know about the student. The estimate uses the results of earlier students of the schools the service knows.")
 api = st.sidebar.text_input("Address of the risk service", "http://127.0.0.1:8000")
+
+NAMES = {"GP": "Gabriel Pereira", "MS": "Mousinho da Silveira"}   # full names; any other code is shown as it is
+
+
+def schools_of_service(address):
+    """The schools the service accepts, read from its own contract; GP and MS if it cannot be read."""
+    try:
+        contract = requests.get(address + "/openapi.json", timeout=3).json()
+        return contract["components"]["schemas"]["Student"]["properties"]["school"]["enum"]
+    except Exception:
+        return ["GP", "MS"]
+
+
+SCHOOLS = schools_of_service(api)
 
 with st.form("student"):
     left, right = st.columns(2)
-    student["school"] = left.selectbox("School", ["GP", "MS"],
-                                       format_func={"GP": "Gabriel Pereira", "MS": "Mousinho da Silveira"}.get)
+    student["school"] = left.selectbox("School", SCHOOLS, format_func=lambda c: NAMES.get(c, c))   # the list comes from the service
     student["failures"] = left.number_input("Past class failures (0 to 3)", min_value=0, max_value=3, value=0)
     student["absences"] = left.number_input("Absences so far", min_value=0, max_value=100, value=2)
     student["studytime"] = left.select_slider("Study time per week", options=[1, 2, 3, 4], value=2, format_func=STUDY.get)

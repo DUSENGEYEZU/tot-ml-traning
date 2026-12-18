@@ -7,3 +7,5 @@ __pycache__/
 logs/
 # 53 MB Windows tunnel program: students get it from the trainer, not from git
 leaf_page/cloudflared-windows-amd64.exe
+config.bat
+node_modules
