@@ -33,6 +33,8 @@ Each service also has its own documentation page at `/docs` (`http://127.0.0.1:8
 `http://127.0.0.1:8001/docs`). Stop any program with **Ctrl + C**. The notebooks build the folders and
 the saved models first (Steps 2 to 4 below), so run them once before the first start.
 
+**Presenting Track A?** `presentation/Day5_TrackA_Group1.pptx` is the 19-slide deck of Group 1 (speaker notes in it); `presentation/build_deck_trackA.py` rebuilds it, and `presentation/img/` holds the screenshots of the running page and service.
+
 ## Step 0. Install the environment (once)
 
 Follow `../env/setup_guide.md` (Python 3.11, conda environment `mltot`). Then, in a terminal:
