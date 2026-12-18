@@ -110,19 +110,42 @@ Choose the kernel of the `mltot` environment. Run a notebook **from the top, cel
    Open `http://127.0.0.1:8010`. Load or photograph **one** tomato leaf. Below 70% confidence the page
    names no disease. Stop with **Ctrl + C**. The page needs `my_results/lab5_my_cnn.keras`.
 
-## Step 5. Show it on Google Colab (no installation for the audience)
+## Step 5. Start the demo for the room (Google Colab, a public page)
 
-Open a notebook in Colab (File → Upload notebook), run its cells, upload the files it asks for, and
-open the address it prints (it works for about one hour, from any phone):
+The demo is a web page that the whole room opens on a phone, with nothing to install. It runs in
+**Google Colab** (free, needs a Google account and internet) and works for about one hour.
+Do this once with your own files **before** the session.
 
-| Notebook | Upload these files |
-|---|---|
-| `Day5_demo_colab_trackA.ipynb` | `my_service/models/student_risk.joblib` and `student_risk.json` |
-| `Day5_demo_colab_trackB_dropout.ipynb` | `my_service_dropout/models/student_risk.joblib` and `student_risk.json` |
-| `Day5_demo_colab_trackB_tomato.ipynb` | `my_results/lab5_my_cnn.keras` |
+1. Go to https://colab.research.google.com and sign in.
+2. **File → Upload notebook**, and choose the demo of your track:
 
-The first cell installs the same scikit-learn version that saved the model (it reads it from the
-`.json` label). A model saved with one version can answer differently under another.
+   | Track | Notebook | Files to upload when asked |
+   |---|---|---|
+   | A, students at risk | `Day5_demo_colab_trackA.ipynb` | `my_service/models/student_risk.joblib` **and** `student_risk.json` |
+   | B1, dropout | `Day5_demo_colab_trackB_dropout.ipynb` | `my_service_dropout/models/student_risk.joblib` **and** `student_risk.json` |
+   | B2, tomato leaves | `Day5_demo_colab_trackB_tomato.ipynb` | `my_results/lab5_my_cnn.keras` |
+
+3. Run the cells **one by one, from the top** (click a cell, press Shift + Enter). Do not skip one.
+   - **Step 1, bring the model:** a **Choose Files** button appears. Pick the file(s) of the table.
+   - **Step 2, install:** wait about a minute. It installs the web-page tool (`gradio`) and, for tracks
+     A and B1, the same scikit-learn version that saved the model.
+   - **Step 3, check:** the lines printed must agree with the values written in the cell
+     (three decimals). If they do not, stop: the page would answer with another model.
+   - **Steps 4 and 5:** they only define the page; nothing is shown yet.
+   - **Step 6, open the address:** the cell prints an address ending in `gradio.live` and a **QR code**.
+     Show the QR code on the projector; the room scans it. Or open the address in any browser.
+4. **Leave the Colab tab open** while the room uses the page. If you close it, the page stops.
+5. When you are done, run the last code cell (**Step 7**). The address stops working at once.
+
+If Colab says "Runtime disconnected", choose **Runtime → Run all** again and upload the files again.
+If Step 6 prints "No public address", the network blocks the tunnel: use the local page of
+Steps 2 to 4 on your own laptop instead, or another network.
+
+**Without internet**, the local pages of Steps 2 to 4 work on your laptop. To show them to the room on the
+same Wi-Fi, start the service with `--host 0.0.0.0` (for example
+`python -m uvicorn app5_logged:app --host 0.0.0.0 --port 8001`), find your address
+(Mac: `ipconfig getifaddr en0`; Windows: `ipconfig`), and give the room `http://YOUR-ADDRESS:8001/docs`.
+The Wi-Fi of some rooms does not let devices see each other; Colab does not have this problem.
 
 ## Things to know
 
