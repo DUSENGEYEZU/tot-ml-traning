@@ -19,6 +19,20 @@ Three projects, each one taken from the data to a running service:
 
 ---
 
+## At a glance: open each project on your own computer
+
+Start the **service** first (a terminal each), then the **page**; open the address in a browser.
+
+| Project | 1. Service (folder, command) | 2. Page (folder, command) | Open |
+|---|---|---|---|
+| Track A, students at risk | `my_service`: `python -m uvicorn app5_logged:app --port 8000` | `my_page`: `streamlit run teacher2.py` | `http://localhost:8501` |
+| Track B1, dropout | `my_service_dropout`: `python -m uvicorn app5_logged:app --port 8001` | `my_page_dropout`: `streamlit run teacher_dropout.py --server.port 8502` | `http://localhost:8502` |
+| Track B2, tomato leaves | none (the page holds the network) | `my_leaf_page`: `python leaf_page.py` | `http://127.0.0.1:8010` |
+
+Each service also has its own documentation page at `/docs` (`http://127.0.0.1:8000/docs`,
+`http://127.0.0.1:8001/docs`). Stop any program with **Ctrl + C**. The notebooks build the folders and
+the saved models first (Steps 2 to 4 below), so run them once before the first start.
+
 ## Step 0. Install the environment (once)
 
 Follow `../env/setup_guide.md` (Python 3.11, conda environment `mltot`). Then, in a terminal:
