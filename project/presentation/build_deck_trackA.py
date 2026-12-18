@@ -503,15 +503,26 @@ text(s, 8.8, 4.45, 3.7, 2.1, "With G1 the two schools are close (16% and 19%). W
 
 # 11  One-page report
 REPORT = [
-    ("What it is for. ", "At mid-year, to propose which students need support for the rest of the year, using the grade of the first period (G1)."),
-    ("Test. ", "130 students never used before; 20 were really at risk."),
-    ("Results. ", "The model proposed 38 students: 19 rightly, 19 not. It found 19 of the 20 at risk and missed 1."),
-    ("The mistakes. ", "19 students who would pass get extra attention. The one missed student (school MS, G1 = 10) gets none."),
-    ("What it relies on. ", "G1, almost only. Shuffling G1 lowers the test score by 0.348; any other column, by 0.001 or less. "
-                            "Changing only G1 from 5 to 17 takes the risk from 62% to 1%."),
-    ("What we recommend. ", "Use it to start a conversation, never to decide. Ranking students by G1 alone scores the same (0.948 against 0.949): "
-                            "a simple rule may be enough."),
+    ("1  The model and its test. ", "It proposes who needs support for the rest of the year, from the first-period grade (G1). "
+                                     "Tested on 130 unseen students."),
+    ("2  Results. ", "It proposed 38 students: 19 rightly, 19 not. It found 19 of the 20 at risk and missed 1."),
+    ("3  The mistakes. ", "19 students who would pass get extra attention; the missed student (school MS, G1 = 10) gets none."),
+    ("4  What it relies on. ", "G1, almost only: shuffling G1 lowers the test score by 0.348, any other column by 0.001 or less. "
+                               "Changing only G1 from 5 to 17 takes one student's risk from 62% to 1%."),
+    ("5  What we recommend. ", "Use it to open a conversation, never to decide. Ranking by G1 alone scores the same (0.948 against 0.949): "
+                               "a simple rule may be enough. Only 20 students were at risk: the test says nothing about other schools."),
 ]
+SENTENCES = [
+    ("Who may ask this service, and how would you make sure?",
+     "Only the school's counsellors and the head teacher, about students of their own school; each would have a personal key that the service "
+     "checks, and only they may read the log, which keeps each student's answers."),
+    ("Whom do the mistakes fall on?",
+     "On the students: in the test, 19 of the 38 called in did not need support, and 1 of the 20 who did was missed (school MS, G1 = 10)."),
+    ("Who answers for the decision, and can that person overrule the model?",
+     "The head teacher, who decides who is supported and can overrule the model at any time, in either direction; our team answers for the model and its record."),
+]
+TABLE = [["Test: 130 students", "Count"], ["at risk", "20"], ["proposed", "38"], ["proposed, really at risk", "19"],
+         ["proposed, not at risk", "19"], ["at risk, not proposed", "1"]]
 words = sum(len((a + b).split()) for a, b in REPORT)
 assert words <= 150, f"the report has {words} words"
 s = new_slide(f"Part 2a  ·  The one-page report  ·  {words} words", "One page for a reader who never opens a notebook", notes=(
@@ -522,8 +533,7 @@ rect(s, LEFT, 1.85, 7.45, 4.8, fill=WHITE, line=LINE, radius=0.02)
 text(s, LEFT + 0.2, 1.95, 7.05, 0.4, "Report to the head teacher  ·  mid-year support model", size=15, bold=True, color=BLUE)
 text(s, LEFT + 0.2, 2.4, 7.05, 4.2, [[(a, {"bold": True}), (b, {})] for a, b in REPORT], size=15, spacing=1.02)
 text(s, 8.5, 1.85, 4.08, 0.4, "The one table of the report", size=17, bold=True, color=NAVY)
-table(s, 8.5, 2.35, 4.08, [2.2, 1.88], [["Test: 130 students", "Count"], ["at risk", "20"], ["proposed", "38"], ["proposed, really at risk", "19"],
-                                       ["proposed, not at risk", "19"], ["at risk, not proposed", "1"]], size=14, row_h=0.44)
+table(s, 8.5, 2.35, 4.08, [2.2, 1.88], TABLE, size=14, row_h=0.44)
 text(s, 8.5, 6.0, 4.08, 0.8, "At most 150 words and one table. Counts, not rates. One experiment that changes one thing.", size=13, color=MUTED)
 
 # 12  Deployment
@@ -584,18 +594,14 @@ text(s, 6.9, 6.0, 5.5, 0.55, "Every request is kept, with the answers about the 
 s = new_slide("Responsibility", "Who asks, whom it affects, who answers", notes=(
     "About 60 seconds, the fifth line of Form A. Read the three sentences slowly. The model proposes; people "
     "decide. The log keeps the answers about each student, so reading it is limited too."))
-rows = [("Who may ask the service", BLUE,
-         "Only the school's counsellors and the head teacher, about students of their own school, at the start of the second period. They alone may read the log, which keeps each student's answers."),
-        ("Whom its mistakes fall on", ORANGE,
-         "On the students: in the test, 19 of the 38 called in did not need support, and 1 of the 20 who did was missed (school MS, G1 = 10)."),
-        ("Who answers for the decision", GREEN,
-         "The head teacher, who decides who is supported; the model only proposes. Our team answers for the model and its record, and no student is refused help because their risk was under the threshold.")]
+cols3 = [BLUE, ORANGE, GREEN]
+rows = [(q, cols3[i], a) for i, (q, a) in enumerate(SENTENCES)]
 for i, (head, col, body) in enumerate(rows):
     y = 1.85 + i * 1.62
     rect(s, LEFT, y, CW, 1.48)
     rect(s, LEFT, y, 0.12, 1.48, fill=col, shape=MSO_SHAPE.RECTANGLE)
-    text(s, LEFT + 0.3, y + 0.08, 3.3, 1.3, head, size=20, bold=True, color=col, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, LEFT + 3.7, y + 0.08, CW - 3.9, 1.35, body, size=15, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, LEFT + 0.3, y + 0.08, 3.3, 1.3, head, size=18, bold=True, color=col, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, LEFT + 3.7, y + 0.08, CW - 3.9, 1.35, body, size=14, anchor=MSO_ANCHOR.MIDDLE)
 
 # 16  Recommendation, limits, question
 s = new_slide("What we recommend", "Start a conversation, and ask if a rule is enough", notes=(
@@ -677,6 +683,12 @@ for i, (a, b) in enumerate(items):
     text(s, LEFT + 5.7, y - 0.05, 6.3, 0.75, b, size=15, color="CBD5E1", anchor=MSO_ANCHOR.MIDDLE)
 text(s, LEFT - 0.1, 6.45, CW, 0.4, "Thank you.  Questions?", size=20, bold=True, color=ORANGE, check=False)
 
+md = ["# Mid-year support model: report for the head teacher", "", "Group 1, Track A  ·  ITLML801, Day 5  ·  18 December 2026", ""]
+md += [f"**{a.strip()}** {b}" + "\n" for a, b in REPORT]
+md += ["| " + " | ".join(TABLE[0]) + " |", "|---|---|"] + ["| " + " | ".join(r) + " |" for r in TABLE[1:]]
+md += ["", f"*({words} words, one table.)*", "", "---", "", "## Three sentences", ""]
+md += [f"{i}. **{q}** {a}" + "\n" for i, (q, a) in enumerate(SENTENCES, 1)]
+(HERE.parent / "my_report.md").write_text("\n".join(md))
 prs.save(OUT)
 print("saved", OUT.name, "|", len(prs.slides), "slides | report words:", words)
 print("\n".join(warnings) if warnings else "no layout warnings")
