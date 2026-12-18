@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="/">&larr; all students</a></p>
+<h2>Student {{ student.student_id }} &middot; class {{ student.class_group }}</h2>
+{% if with_risk %}
+  <div class="summary">
+    {% if student.risk.problem %}<span class="problem">Risk not assessed: {{ student.risk.problem }}</span>
+    {% elif student.risk.flagged %}Estimated risk of failing: <b>{{ "%.0f"|format(student.risk.risk * 100) }}%</b>. <span class="flag">propose for support</span>
+    {% else %}Estimated risk of failing: <b>{{ "%.0f"|format(student.risk.risk * 100) }}%</b>.{% endif %}
+  </div>
+{% endif %}
+<dl>
+  {% for name, value in student.items() if name not in ["student_id", "class_group", "risk"] %}
+  <dt>{{ name }}</dt><dd>{{ value if value is not none else "not known" }}</dd>
+  {% endfor %}
+</dl>
+{% endblock %}

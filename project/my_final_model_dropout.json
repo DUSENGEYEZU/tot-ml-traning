@@ -1,0 +1,10 @@
+{
+  "model": "dropout model of team B (logistic regression, after semester 1)",
+  "threshold": 0.8007,
+  "written": "2026-12-18T09:05",
+  "decisions": [
+    "speaks after semester 1",
+    "tuition_up_to_date and debtor removed",
+    "students still enrolled removed"
+  ]
+}

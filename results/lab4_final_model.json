@@ -1,0 +1,30 @@
+{
+  "model": "tuned logistic regression",
+  "settings": {
+    "solver": "saga",
+    "max_iter": 5000,
+    "C": 0.1,
+    "l1_ratio": 0.5
+  },
+  "threshold": 0.2089,
+  "threshold chosen as": "risk of the student in position 104 of 519 (the school follows one student in five)",
+  "expected from cross-validation": {
+    "ROC-AUC": 0.846,
+    "std": 0.034,
+    "recall": 0.562,
+    "precision": 0.433
+  },
+  "test set": {
+    "students": 130,
+    "at risk": 20,
+    "ROC-AUC": 0.745,
+    "ROC-AUC 95% interval": [
+      0.631,
+      0.841
+    ],
+    "flagged": 40,
+    "found": 12,
+    "recall": 0.6,
+    "precision": 0.3
+  }
+}

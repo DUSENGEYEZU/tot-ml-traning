@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Students{% if group %} of class {{ group }}{% endif %} ({{ students|length }})</h2>
+<p class="filters">
+  <a href="/" class="{{ 'on' if not group }}">all classes</a>
+  {% for one in groups %}<a href="/?group={{ one }}" class="{{ 'on' if group == one }}">{{ one }}</a>{% endfor %}
+  {% if with_risk %}<a href="/?group={{ group }}&flagged_first={{ 'false' if flagged_first else 'true' }}" class="{{ 'on' if flagged_first }}">highest risk first</a>{% endif %}
+</p>
+{% if with_risk %}
+  {% set flagged = students | selectattr("risk.flagged") | list | length %}
+  {% set refused = students | selectattr("risk.problem") | list | length %}
+  <div class="summary">
+    {% if refused == students|length %}Risk estimates are not available at the moment. The register works as usual.
+    {% else %}{{ flagged }} of {{ students|length }} students are proposed for the support programme.
+      {% if refused %}{{ refused }} could not be assessed: see the last column.{% endif %}{% endif %}
+  </div>
+{% endif %}
+<table>
+  <tr><th>Number</th><th>Class</th><th>School</th><th>Age</th><th>Past failures</th><th>Absences</th>{% if with_risk %}<th>Risk of failing</th>{% endif %}</tr>
+  {% for student in students %}
+  <tr>
+    <td><a href="/student/{{ student.student_id }}">{{ student.student_id }}</a></td>
+    <td>{{ student.class_group }}</td><td>{{ student.school }}</td><td>{{ student.age }}</td>
+    <td>{{ student.failures }}</td><td>{{ student.absences if student.absences is not none else "not known" }}</td>
+    {% if with_risk %}<td>
+      {% if student.risk.problem == "the risk service is not available" %}<span class="ok">not available</span>
+      {% elif student.risk.problem %}<span class="problem">not assessed ({{ student.risk.problem }})</span>
+      {% elif student.risk.flagged %}<span class="flag">{{ "%.0f"|format(student.risk.risk * 100) }}% &middot; propose for support</span>
+      {% else %}<span class="ok">{{ "%.0f"|format(student.risk.risk * 100) }}%</span>{% endif %}
+    </td>{% endif %}
+  </tr>
+  {% endfor %}
+</table>
+{% if with_risk %}<p class="note">The risk is an estimate from the results of earlier students. It is a reason to talk to a student, not a judgement.
+In the test of the model, 12 of 40 proposed students were really at risk of failing.</p>{% endif %}
+{% endblock %}

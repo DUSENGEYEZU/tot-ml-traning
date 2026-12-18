@@ -1,0 +1,7 @@
+# Settings for the Streamlit pages of this folder (read when Streamlit is started from here).
+[server]
+headless = true              # do not ask for an e-mail address, do not open a browser by itself
+address = "localhost"        # answer on this computer only
+
+[browser]
+gatherUsageStats = false     # send nothing to the internet

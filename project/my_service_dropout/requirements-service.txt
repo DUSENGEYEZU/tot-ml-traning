@@ -1,0 +1,8 @@
+# What the risk service needs to run, and nothing else (same versions as the course environment).
+fastapi==0.163.1
+uvicorn==0.54.0
+pydantic==2.14.3
+scikit-learn==1.9.1
+pandas==3.1.1
+numpy==2.4.6
+joblib==1.6.0

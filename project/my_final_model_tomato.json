@@ -1,0 +1,12 @@
+{
+  "model": "tomato leaf network of team B (Lab 5 final: augmentation, dropout 0.3, early stopping)",
+  "classes": [
+    "early_blight",
+    "healthy",
+    "late_blight",
+    "leaf_mold"
+  ],
+  "validation accuracy": 0.8,
+  "page threshold": 0.7,
+  "written": "2026-12-18T09:06"
+}

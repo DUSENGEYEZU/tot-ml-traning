@@ -1,0 +1,9 @@
+.DS_Store
+.venv/
+.notebook/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+logs/
+# 53 MB Windows tunnel program: students get it from the trainer, not from git
+leaf_page/cloudflared-windows-amd64.exe

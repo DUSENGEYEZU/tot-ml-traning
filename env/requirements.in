@@ -1,0 +1,20 @@
+# Top-level packages for the ML ToT (ITLML801, December 2026).
+# requirements.txt is generated from this file; edit here, not there.
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn==1.9.*
+imbalanced-learn
+optuna
+joblib
+tensorflow==2.20.*
+shap
+lime
+pillow
+fastapi
+uvicorn[standard]
+streamlit
+requests
+jupyterlab
+ipywidgets
