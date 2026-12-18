@@ -11,7 +11,7 @@ Three projects, each one taken from the data to a running service:
 | Project | Notebook | Service or page | Port |
 |---|---|---|---|
 | **Track A**, students at risk of failing | `Day5_project_trackA.ipynb` | `my_service/` and `my_page/` | 8000 / 8501 |
-| **Track B1**, students who may drop out | `Day5_project_trackB.ipynb` (Part B1) | `my_service_dropout/` | 8001 |
+| **Track B1**, students who may drop out | `Day5_project_trackB.ipynb` (Part B1) | `my_service_dropout/` and `my_page_dropout/` | 8001 / 8501 |
 | **Track B2**, tomato leaf diseases | `Day5_project_trackB.ipynb` (Part B2) | `my_leaf_page/` | 8010 |
 
 `Day5_project.ipynb` is the empty starter notebook; `Day5_project_brief.md` is the brief and
@@ -97,6 +97,15 @@ Choose the kernel of the `mltot` environment. Run a notebook **from the top, cel
    python -m uvicorn app5_logged:app --port 8001
    ```
    Documentation: `http://127.0.0.1:8001/docs`. Tests: `python test_service.py` in the same folder.
+4. The page for a course director, like the page of Track A (the service must be running):
+   ```
+   cd my_page_dropout
+   streamlit run teacher_dropout.py
+   ```
+   Open `http://localhost:8501`. It asks for six things (course, scholarship, age, units enrolled,
+   units passed, average grade of semester 1); the other 22 fields keep the values of a typical student.
+   Try 0, 5 and 8 units passed: the risk goes from 99% to 25% to 1%, and only the first is proposed.
+   The first field in the side bar is the address of the service (`http://127.0.0.1:8001`).
 
 ## Step 4. Track B2, tomato leaves (`Day5_project_trackB.ipynb`, Part B2)
 
